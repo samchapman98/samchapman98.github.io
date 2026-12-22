@@ -32,6 +32,11 @@ defaults:
     values:
       layout: post
       status: sketch
+  # Unlisted page: kept out of the sitemap
+  - scope:
+      path: "espanol"
+    values:
+      sitemap: false
   - scope:
       path: "about"
     values:

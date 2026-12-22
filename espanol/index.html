@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Qué te apetece, Annie?</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Un montón de cosas en español.">
+<meta name="theme-color" content="#1D3FBB">
+<meta property="og:title" content="¿Qué te apetece?">
+<meta property="og:description" content="Un montón de cosas en español.">
+<meta property="og:image" content="https://samchapman98.github.io/espanol/preview.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Chonburi;src:url(fonts/chonburi.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Albert;src:url(fonts/albert.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--blue:#1D3FBB;--ink:#0E1B52;--lem:#FFCF24;--tom:#CF3219;--pink:#FFA9C3;--sky:#9AD0FF;--mist:#E3EAFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Albert,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+section{padding:clamp(56px,9vw,104px) max(20px,6vw)}
+.in{max-width:1040px;margin:auto}
+h1,h2,h3{font-family:Chonburi,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,9vw,64px)}h3{font-size:25px;line-height:1.2}
+p{margin:0 0 14px;max-width:62ch}.lead{font-size:19px;margin:14px 0 32px}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border:0;border-radius:6px;background:var(--ink);color:#fff;font-weight:650;text-decoration:none}
+.btn:active{transform:translateY(2px)}
+:focus-visible{outline:4px solid var(--lem);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+svg{display:block}
+.w{border:0;background:none;padding:0;font:inherit;color:inherit;border-bottom:3px dotted var(--dot,var(--tom));line-height:1.2;text-align:left;position:relative;z-index:1}
+.w[aria-expanded=true]{border-bottom-style:solid}
+.g{background:var(--pill,var(--lem));color:var(--ink);font:600 16px/1.3 Albert,Arial,sans-serif;padding:3px 9px;border-radius:4px;margin:0 4px;position:relative;z-index:1;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h2 .g{vertical-align:middle;font-size:18px}
+/* A picture, then the words. The link covers the whole row */
+.its{display:grid;gap:12px}
+.it{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);background:#fff;color:var(--ink);border-radius:4px;overflow:hidden}
+.it .pic{background:var(--tint,var(--sky));display:grid;place-items:center;padding:10px}
+.it .pic svg{width:84px}
+.it>div:last-child{padding:16px 16px 14px}
+.it h3{font-size:23px;line-height:1.15}.it .by{font-size:15px;margin:4px 0 6px;font-weight:650}
+.it p{margin:0 0 8px;line-height:1.45}
+.go1{font-weight:700;text-underline-offset:4px;display:inline-block;padding:4px 0}
+.go1::after{content:"";position:absolute;inset:0}
+@media(min-width:820px){.its{grid-template-columns:1fr 1fr}.it{grid-template-columns:132px minmax(0,1fr)}.it .pic svg{width:104px}}
+.sm{font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:relative;height:min(88svh,780px);min-height:560px;overflow:hidden;padding:0;background:#c9d2ea}
+.wall{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.plaque{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(86vw,560px);background:#fff;padding:9px;border-radius:4px;box-shadow:0 0 0 2px #c9d2ea,0 14px 34px rgba(14,27,82,.38);text-align:center}
+.plaque>div{border:7px solid var(--blue);outline:2px solid var(--lem);outline-offset:-13px;padding:clamp(34px,8vw,52px) 22px clamp(28px,6vw,40px)}
+.plaque h1{font-size:clamp(42px,11.500vw,70px);color:var(--blue)}
+.plaque p{margin:14px auto 0;font-size:18px}
+.plaque::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(33.33% - 1px),#c9d2ea calc(33.33% - 1px) 33.33%,transparent 33.33% 66.66%,#c9d2ea 66.66% calc(66.66% + 1px),transparent 0),linear-gradient(transparent calc(50% - .5px),#c9d2ea calc(50% - .5px) calc(50% + .5px),transparent 0);opacity:.75}
+#again{position:absolute;bottom:18px;left:50%;translate:-50% 0;white-space:nowrap}
+</style>
+<header id="top">
+  <canvas class="wall" id="wall" aria-hidden="true"></canvas>
+  <div class="plaque"><div><h1 lang="es">¿Qué te apetece, Annie?</h1><p lang="es">Toca los <button class="w" aria-expanded="false" data-m="tiles">azulejos</button>.</p></div></div>
+  <button class="btn" id="again" lang="es">Otro dibujo</button>
+</header>
+
+<style>
+#hola{padding-bottom:clamp(44px,7vw,80px)}
+#hola .in{display:grid;gap:12px 6vw}
+#hola p{font-size:20px}
+#hola .in>div+div{margin-top:-12px}
+@media(min-width:800px){#hola .in{grid-template-columns:1fr 1fr}#hola h2{grid-column:1/-1}#hola .in>div+div{margin-top:0}}
+</style>
+<section id="hola"><div class="in">
+  <h2 lang="es">Hola, Annie</h2>
+  <div lang="es"><p>Aquí tienes un montón de cosas en español. Puede que te gusten o puede que no. Las he preparado con la ayuda de la IA.</p>
+  <p>Seguro que ya sabes cómo aprendes mejor. A mí, cuando intentaba aprender francés, me encantó el «input comprensible»: ver y escuchar cosas que te gustan de verdad.</p></div>
+  <div lang="es"><p>Aunque solo entiendas la idea general, el idioma se te queda poco a poco, <button class="w" aria-expanded="false" data-m="without you noticing">sin darte cuenta</button>. ¡Como hacen los bebés!</p>
+  <p>Cuando estaba empezando, me ayudó mucho <a href="https://youtu.be/illApgaLgGA" target="_blank" rel="noopener">este vídeo</a> de un hombre con un <button class="w" aria-expanded="false" data-m="black eye">ojo morado</button> que habla de las ventajas del input comprensible. No sé qué le pasó en el ojo.</p><p>De parte de Sam</p></div>
+</div></section>
+
+<style>
+#menu{background:var(--blue);color:#fff;padding-block:clamp(30px,5vw,56px)}
+#menu p{text-align:center;margin:0 auto 22px;font-size:18px;--dot:var(--lem)}
+.moods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;background:#c9d2ea;padding:3px;border-radius:4px}
+.moods a{background:#fff;color:var(--ink);text-decoration:none;padding:14px 8px 18px;text-align:center;position:relative;display:block}
+.moods a::before,.moods a::after{content:"";position:absolute;width:26px;height:26px;background:radial-gradient(circle at 0 0,var(--tom) 0 9px,transparent 9.5px 13px,var(--blue) 13.5px 18px,transparent 18.5px)}
+.moods a::before{left:0;top:0}.moods a::after{right:0;bottom:0;rotate:180deg}
+.moods svg{width:min(76%,150px);margin:0 auto 8px;transition:transform .3s}
+.moods a:hover svg{transform:scale(1.07) rotate(-3deg)}
+.moods b{font:400 clamp(20px,5.4vw,27px)/1.15 Chonburi,Georgia,serif;display:block}
+.moods span{font-size:15px;line-height:1.3;display:block;margin-top:4px}
+@media(min-width:760px){.moods{grid-template-columns:repeat(4,minmax(0,1fr))}.moods a{padding:24px 12px 28px}}
+</style>
+<nav id="menu" aria-label="Menú"><p id="hint"></p><div class="in moods" style="width:min(1040px,calc(100% - 32px))"></div></nav>
+
+<style>
+#cosita{background:var(--lem);text-align:center;--pill:var(--pink)}
+#cosita .lead{margin-inline:auto}
+#card{margin:0 auto 24px;max-width:560px;min-height:232px;background:#fff;border:7px solid var(--blue);outline:2px solid var(--blue);outline-offset:4px;border-radius:3px;padding:30px 24px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+#card h3{font-size:26px}
+#card p{margin:0 auto}#card a{font-weight:700;text-underline-offset:4px;display:inline-block;padding:6px}
+#card.deal{animation:deal .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes deal{from{transform:rotateY(90deg)}}
+#cosita .sm{margin:34px auto 0}
+</style>
+<section id="cosita"><div class="in">
+  <h2></h2><p class="lead"></p>
+  <div id="card" aria-live="polite"></div>
+  <button class="btn" id="deal"></button>
+  <p class="sm" data-l="maths"></p>
+</div></section>
+
+<style>
+#cafe{background:var(--pink)}
+.pods{border-top:3px solid var(--ink);margin-bottom:22px}
+.pods>div{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:20px 0;border-bottom:3px solid var(--ink)}
+.pods p{margin:4px 0 4px}
+.pods i{grid-column:2;grid-row:1;align-self:center;font-style:normal;text-align:center;font-size:14px;line-height:1.2}
+.cup svg{width:58px;margin:0 auto 6px}
+.pods .d{grid-row:1;grid-column:1}
+#coffee{scroll-margin-top:24px}
+.say{display:grid;gap:10px;margin-top:22px}
+.say div{display:grid;grid-template-columns:62px minmax(0,1fr) 44px;gap:12px;align-items:center;background:#fff;border-radius:4px;padding:12px 14px 12px 10px;color:var(--ink);position:relative}
+.say.np div{grid-template-columns:minmax(0,1fr) 44px;padding-left:16px}
+.say svg{width:62px}
+.say b{display:block;font-size:19px;line-height:1.3}
+.say p{font-size:16px;margin:3px 0 0;line-height:1.4}
+.ic{width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;border:0;padding:0}
+.ic::after{content:"";position:absolute;inset:0}
+.ic::before{content:"";border:9px solid transparent;border-left:14px solid #fff;margin-left:13px}
+.on>.ic{background:var(--tom)}.on>.ic::before{border:0;margin:0;width:14px;height:14px;background:#fff}
+@media(min-width:760px){.say{grid-template-columns:1fr 1fr}}
+</style>
+<section id="cafe"><div class="in">
+  <h2></h2><p class="lead"></p>
+  <div class="pods"></div>
+  <p data-l="twice" style="margin-bottom:60px;font-size:19px"></p>
+  <div id="coffee"><h3 data-l="coffeeTitle" style="font-size:30px"></h3><p style="margin-top:8px" data-l="coffeeLead"></p>
+  <div class="say" id="coffees"></div></div>
+</div></section>
+
+<style>
+#ratito{background:var(--blue);color:#fff;--dot:var(--lem)}
+#ratito .it{--dot:var(--tom)}
+#vids .it:nth-child(4n+1){--tint:var(--pink)}#vids .it:nth-child(4n+2){--tint:var(--sky)}#vids .it:nth-child(4n+3){--tint:var(--lem)}#vids .it:nth-child(4n){--tint:var(--mist)}
+#subs{--tint:var(--tom);background:var(--lem);--pill:#fff;margin:-8px 0 26px}#subs h3{margin-bottom:8px}#subs p{margin-bottom:6px}
+</style>
+<section id="ratito"><div class="in"><h2></h2><p class="lead"></p><div class="it" id="subs"><div class="pic"></div><div><h3 data-l="subsTitle"></h3><p data-l="subs"></p><p data-l="dub"></p></div></div><div class="its" id="vids"></div></div></section>
+
+<style>
+#sofa{background:var(--ink);color:#fff;--dot:var(--lem)}
+.shows{display:grid;gap:3px;background:#3a4a8e;padding:3px;border-radius:4px}
+.shows>div{position:relative;background:#fff;color:var(--ink);padding:22px 20px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;--dot:var(--tom)}
+.shows em{font-style:normal;font-size:16px}
+.shows h3{font-size:30px;color:var(--blue)}
+.shows p{margin:0 0 4px}.shows .go1{margin-top:auto}
+@media(min-width:680px){.shows{grid-template-columns:1fr 1fr}}@media(min-width:980px){.shows{grid-template-columns:repeat(3,1fr)}}
+#quiz{margin-top:56px;background:var(--lem);color:var(--ink);padding:30px 22px;border-radius:4px;min-height:470px;scroll-margin-top:20px}
+#quiz h3{font-size:34px;margin-bottom:18px}
+#quiz .q{font-size:21px;font-weight:650;line-height:1.3;margin-bottom:16px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:4px;padding:13px 16px;margin-bottom:8px;min-height:50px;line-height:1.35}
+.opt small{font-size:15px;color:#44508a}
+.opt:hover{box-shadow:inset 0 0 0 3px var(--blue)}
+.dots{display:flex;gap:6px;margin-bottom:16px}.dots i{height:8px;flex:1;background:#fff}.dots i.y{background:var(--blue)}
+</style>
+<section id="sofa"><div class="in"><h2></h2><p class="lead"></p><div class="shows"></div><div id="quiz"></div></div></section>
+
+<style>
+#temazos{background:var(--tom);color:#fff;--dot:var(--lem)}
+.songs{display:grid;gap:0 5vw}
+.songs>div{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:center;padding:15px 0;border-bottom:2px solid #ffffff66}
+.songs h3{font-size:24px}.songs h3 a{text-decoration:none}.songs h3 a::after{content:"";position:absolute;inset:0}
+.songs p{margin:3px 0 0;font-size:16px;line-height:1.4}
+.songs svg{width:84px;transition:transform .8s}
+.songs>div:hover svg{transform:rotate(120deg)}
+@media(min-width:760px){.songs{grid-template-columns:1fr 1fr}}
+</style>
+<section id="temazos"><div class="in"><h2></h2><p class="lead"></p><div class="songs"></div></div></section>
+
+<style>
+#cuento .in{max-width:720px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-bottom:22px}
+.tabs button{border:0;background:var(--mist);min-height:48px;padding:6px 4px;font-weight:650;font-size:16px;line-height:1.15}
+.tabs button[aria-current=true]{background:var(--blue);color:#fff}
+.mural{position:relative;border:6px solid var(--blue);outline:2px solid var(--lem);outline-offset:-10px;overflow:hidden}
+.mural svg{width:100%}
+.mural::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1.5px),#ffffffb8 calc(20% - 1.5px) 20%),repeating-linear-gradient(transparent 0 calc(33.33% - 1.5px),#ffffffb8 calc(33.33% - 1.5px) 33.33%)}
+.play{display:flex;gap:10px;margin:18px 0 22px}
+.play .btn.alt{background:var(--mist);color:var(--ink)}
+.play .btn[aria-pressed=true]{background:var(--lem);color:var(--ink)}
+.play .btn i{border:7px solid transparent;border-left:12px solid #fff;margin-right:-6px}
+.play .on i{border:0;width:12px;height:12px;background:#fff;margin:0}
+.txt{font-size:21px;line-height:1.62}
+.txt p{margin:0 -10px 10px;padding:2px 10px;border-radius:4px;transition:background .2s}
+.txt p.now{background:#fff0b0}
+.ask{background:var(--pink);padding:24px 20px 16px;border-radius:4px;margin-top:26px}
+.ask .q{font:400 23px/1.25 Chonburi,Georgia,serif;margin-bottom:16px}
+.opt.bad{text-decoration:line-through;opacity:.6}.opt.good{background:var(--blue);color:#fff}
+.fb{font-weight:650;min-height:27px;margin:6px 0 10px}
+</style>
+<section id="cuento"><div class="in"><h2></h2><p class="lead"></p><div class="tabs"></div><div id="book"></div></div></section>
+
+<style>
+#hojear{background:var(--pink)}
+#hojear h3.sub{font-size:32px;margin:0 0 18px}
+#mags{margin-bottom:52px;--tint:var(--mist)}#books{--tint:var(--sky)}
+#mags .pic,#books .pic{align-content:center}
+#books .cup{display:block;font-style:normal;font-size:14px;line-height:1.2;text-align:center;margin-top:12px}@media(min-width:820px){#books .it:last-child{grid-column:1/-1}}#books .cup svg{width:40px;margin:0 auto 3px}
+</style>
+<section id="hojear"><div class="in"><h2></h2><p class="lead"></p>
+  <h3 class="sub" data-l="mags"></h3><div class="its" id="mags"></div>
+  <h3 class="sub" data-l="books"></h3><div class="its" id="books"></div>
+</div></section>
+
+<style>
+#viajes{background:var(--sky)}
+.trips{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(20px,6vw));padding:0 max(20px,6vw) 20px;scroll-padding-inline:max(20px,6vw)}
+.trips article{flex:0 0 min(82vw,360px);scroll-snap-align:start;background:#fff;border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.trips .mural{border-width:0;outline:0}
+.trips h3{font-size:29px;margin:18px 20px 8px;color:var(--blue)}.trips p{margin:0 20px 10px;line-height:1.48}
+.trips .peek{margin-top:auto;padding:12px 0 8px;border-top:3px solid var(--mist)}.trips .peek p{margin:0 20px 2px;font-weight:700}
+.trips .peek a{display:block;padding:8px 20px;font-weight:700;line-height:1.3;color:var(--blue);text-underline-offset:4px}
+.trips .peek small{display:block;font-size:15px;font-weight:400;color:var(--ink)}.trips .peek a span{text-decoration:underline;text-underline-offset:4px}.trips .peek a{text-decoration:none}
+.arrows{display:flex;gap:10px;margin-bottom:56px}
+.arrows button{width:52px;height:52px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.tips{columns:2 320px;column-gap:6vw;margin:20px 0 56px;padding:0;list-style:none}
+.tips li{break-inside:avoid;padding:0 0 20px}.tips b{display:block;font-size:20px;line-height:1.3}
+#rescue{scroll-margin-top:24px}
+</style>
+<section id="viajes"><div class="in"><h2></h2><p class="lead"></p>
+  <div class="trips" id="trips" tabindex="0" aria-label="Escapadas"></div>
+  <div class="arrows"><button id="prev" aria-label="Anterior"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M14 3L6 11L14 19" fill="none" stroke="#fff" stroke-width="3"/></svg></button><button id="next" aria-label="Siguiente"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M8 3L16 11L8 19" fill="none" stroke="#fff" stroke-width="3"/></svg></button></div>
+  <h3 data-l="tips" style="font-size:30px"></h3><ul class="tips"></ul>
+  <div id="rescue"><h3 data-l="rescue" style="font-size:30px"></h3><div class="say np" id="rescues"></div></div>
+</div></section>
+
+<style>
+#charla{background:var(--lem);--pill:var(--pink)}
+#habla{background:var(--blue);color:#fff;border-radius:4px;padding:30px 22px 18px;--dot:var(--lem)}
+#habla h3{font-size:38px;margin-bottom:12px}#habla p{font-size:18px}
+#habla .say{grid-template-columns:1fr;margin-top:18px}
+#habla .say div{border-radius:26px 26px 26px 4px;padding:20px 18px 20px 24px;--dot:var(--tom)}
+#habla .say b{font:400 clamp(24px,6.4vw,34px)/1.22 Chonburi,Georgia,serif}#habla .say p{font-size:17px;margin-top:10px}
+#habla .btn{background:var(--lem);color:var(--ink);padding-inline:16px}
+@media(max-width:599px){#habla{padding-inline:18px}#habla .say div{grid-template-columns:minmax(0,1fr);padding:18px 18px 16px 20px;gap:10px}}
+#charla .sub{font-size:30px;margin-top:48px}#topics{margin-top:16px}
+#why{font-size:19px;margin-top:22px}
+#teatro{scroll-margin-top:10px}#teatro .sub{margin-bottom:10px}#teatro .chat{margin-top:18px}
+.chat{display:grid;gap:12px}
+.chat button{text-align:left;background:var(--blue);color:#fff;border:0;padding:20px 22px;border-radius:24px 24px 24px 4px;line-height:1.45}
+.chat button:nth-child(even){background:#fff;color:var(--ink);border-radius:24px 24px 4px 24px}
+.chat b{display:block;font:400 23px/1.25 Chonburi,Georgia,serif;margin-bottom:5px}
+.chat u{display:block;margin-top:10px;font-weight:700;text-underline-offset:4px}
+#out{width:100%;margin-top:14px;font:16px/1.5 Albert,sans-serif;border:3px solid var(--ink);border-radius:4px;padding:14px;min-height:190px;color:var(--ink);background:#fff}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 20px}
+@media(min-width:760px){.chat{grid-template-columns:1fr 1fr}#topics{grid-template-columns:repeat(3,1fr)}}
+</style>
+<section id="charla"><div class="in"><h2></h2><p class="lead"></p>
+  <div id="habla">
+    <h3 data-l="talkTitle"></h3><p data-l="talkLead"></p>
+    <div class="say np" id="talk"></div>
+    <div class="go"><a class="btn" href="https://chatgpt.com" target="_blank" rel="noopener">Abrir ChatGPT</a><a class="btn" href="https://claude.ai" target="_blank" rel="noopener">Abrir Claude</a></div>
+    <p data-l="chatApps"></p>
+  </div>
+  <h3 class="sub" data-l="topicsTitle"></h3><div class="say np" id="topics"></div>
+  <p id="why" data-l="talkWhy"></p>
+  <div id="teatro"><h3 class="sub" data-l="playTitle"></h3><p data-l="chatHow"></p>
+  <div class="chat"></div>
+  <textarea id="out" aria-label="Mensaje para copiar" readonly hidden></textarea></div>
+</div></section>
+
+<style>
+#fin{position:relative;height:420px;overflow:hidden;padding:0;background:#c9d2ea}
+#fin .plaque>div{padding:clamp(40px,9vw,56px) 18px}
+#fin .plaque h2{color:var(--blue);font-size:clamp(28px,8.2vw,54px);line-height:1.2;margin:0;text-wrap:balance}#fin .plaque p{font-size:20px;line-height:1.2;margin-top:16px}
+#fin .plaque::after{display:none}
+#up{position:fixed;right:14px;bottom:14px;z-index:5;width:62px;height:62px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(14,27,82,.45);background:var(--blue);color:#fff;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:15px;transition:opacity .2s,visibility .2s}
+#up.off{opacity:0;visibility:hidden}
+</style>
+<footer id="fin"><canvas class="wall" id="wall2" aria-hidden="true"></canvas>
+  <div class="plaque"><div><h2 data-l="bye"></h2><p data-l="from"></p></div></div></footer>
+<a id="up" class="off" href="#menu">Menú</a>
+
+<script src="content.js"></script>
+<script src="times.js"></script>
+<script src="art.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const svg=(inner,box="0 0 120 120")=>`<svg viewBox="${box}" aria-hidden="true">${inner}</svg>`;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* [word|English] becomes a dotted word that opens its meaning. Inside buttons it shows as small text instead */
+const RE=/\[([^|\]]+)\|([^\]]+)\]/g;
+const gloss=t=>t.replace(/^M:/,"").replace(RE,(_,w,m)=>`<button class="w" aria-expanded="false" data-m="${m}">${w}</button>`);
+const plain=t=>t.replace(RE,"$1 <small lang=\"en\">($2)</small>");
+const out=u=>u[0]==="#"?`href="${u}"`:`href="${u}" target="_blank" rel="noopener"`;
+document.addEventListener("click",e=>{const b=e.target.closest(".w");if(!b)return;const o=b.getAttribute("aria-expanded")==="true";
+  if(o)b.nextSibling.remove();else{const g=document.createElement("span");g.className="g";g.lang="en";g.textContent=b.dataset.m;b.after(g)}b.setAttribute("aria-expanded",!o)});
+
+/* Headings and fixed lines */
+for(const[id,[h,l]]of Object.entries(HEADS)){$(`#${id} h2`).innerHTML=gloss(h);$(`#${id} .lead`).innerHTML=gloss(l)}
+$$("[data-l]").forEach(e=>e.innerHTML=gloss(LINES[e.dataset.l]));
+$("#hint").innerHTML=gloss(UI.hint);
+
+/* Tile walls: one tile, four turns */
+const PATTERNS=[
+  (r,c)=>[[2,3],[1,0]][r%2][c%2],
+  (r,c)=>[[0,1],[3,2]][r%2][c%2],
+  (r,c)=>(r+c)%4,
+  (r,c)=>(r+c)%2?0:2,
+  (r,c)=>[[2,3,0,1],[1,0,3,2],[0,1,2,3],[3,2,1,0]][r%4][c%4]
+];
+/* One canvas per wall, so a phone has a single picture to paint rather than a layer per tile */
+const SHAPES=[...TILE.matchAll(/<path d="([^"]+)" (fill|stroke)="([^"]+)"/g)].map(m=>[new Path2D(m[1]),m[2],m[3]]);
+function wall(el,first){
+  const g=el.getContext("2d");let p=first,from=[],to=[],at=[],cols=0,rows=0,size=0,W=0,H=0,raf=0;
+  const ease=x=>x>=1?1:1+2.2*(x-1)**3+1.2*(x-1)**2;
+  function draw(now){raf=0;let busy=false;const d=el.width/W;
+    g.setTransform(d,0,0,d,0,0);g.fillStyle="#c9d2ea";g.fillRect(0,0,W,H);
+    for(let i=0;i<to.length;i++){const x=(now-at[i])/550;if(x<1)busy=true;const turn=x<=0?from[i]:from[i]+(to[i]-from[i])*ease(x);
+      g.save();g.translate((i%cols+.5)*size,((i/cols|0)+.5)*size);g.rotate(turn*Math.PI/2);g.scale((size-2)/100,(size-2)/100);g.translate(-50,-50);
+      g.fillStyle="#fff";g.fillRect(0,0,100,100);
+      for(const[path,kind,col]of SHAPES)if(kind==="fill"){g.fillStyle=col;g.fill(path)}else{g.strokeStyle=col;g.lineWidth=3;g.lineCap="round";g.stroke(path)}
+      g.restore()}
+    if(busy)raf=requestAnimationFrame(draw)}
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  const turnTo=(i,t,wait)=>{from[i]=to[i];to[i]=t;at[i]=calm?-1e4:performance.now()+wait};
+  const paint=()=>{to.forEach((t,i)=>{const r=i/cols|0,c=i%cols;turnTo(i,t+(PATTERNS[p](r,c)-t%4+4)%4,(r+c)*28)});kick()};
+  function build(){W=el.clientWidth;H=el.clientHeight;if(!W||!H)return;const n=Math.max(5,Math.round(W/104));cols=n%2?n+1:n;size=W/cols;rows=Math.ceil(H/size);
+    const d=Math.min(devicePixelRatio||1,2);el.width=Math.round(W*d);el.height=Math.round(H*d);
+    to=Array.from({length:cols*rows},(_,i)=>PATTERNS[p](i/cols|0,i%cols));from=[...to];at=to.map(()=>-1e4);draw(performance.now())}
+  build();const ro=new ResizeObserver(()=>{if(el.clientWidth!==W||el.clientHeight!==H)build()});ro.observe(el);
+  for(const ev of["pageshow","focus"])addEventListener(ev,kick);document.addEventListener("visibilitychange",kick);
+  el.addEventListener("click",e=>{const b=el.getBoundingClientRect(),i=((e.clientY-b.top)/size|0)*cols+((e.clientX-b.left)/size|0);if(i<to.length){turnTo(i,to[i]+1,0);kick()}});
+  return()=>{p=(p+1)%PATTERNS.length;paint()};
+}
+const nextPattern=wall($("#wall"),0);wall($("#wall2"),1);
+$("#again").onclick=nextPattern;
+if(!calm)setTimeout(nextPattern,900);
+
+/* Mood menu */
+$(".moods").innerHTML=MOODS.map(([to,k,t,d])=>`<a href="#${to}">${svg(EMB[k])}<b>${t}</b><span>${d}</span></a>`).join("");
+
+/* One small thing */
+let last=-1;
+const deal=i=>{const[a,b,u,t]=THINGS[i];last=i;const c=$("#card");c.innerHTML=`<h3>${gloss(a)}</h3><p>${gloss(b)}</p>${u?`<p><a ${out(u)}>${t}</a></p>`:""}`;c.classList.remove("deal");void c.offsetWidth;c.classList.add("deal")};
+deal(1);$("#deal").textContent=UI.dailyBtn;$("#deal").onclick=()=>{let i;do i=Math.random()*THINGS.length|0;while(i===last);deal(i);$("#deal").textContent=UI.again};
+
+/* Coffee cups show how strong the Spanish is */
+let cid=0;
+const cup=n=>{const id="k"+(++cid);return `<i class="cup">${svg(`<path d="M20 34H92V70C92 96 78 104 56 104S20 96 20 70Z" fill="#fff" stroke="#0E1B52" stroke-width="6"/><path d="M92 46C112 44 112 80 88 80" fill="none" stroke="#0E1B52" stroke-width="7"/><clipPath id="${id}"><path d="M23 37H89V70C89 93 76 101 56 101S23 93 23 70Z"/></clipPath><rect x="20" y="${[82,60,37][n]}" width="74" height="70" fill="#5B2E17" clip-path="url(#${id})"/>`)}${UI.levels[n]}</i>`};
+$(".pods").innerHTML=PODS.map(([n,l,d,u,t])=>`<div><div class="d"><h3>${n}</h3><p>${gloss(d)}</p><a class="go1" ${out(u)}>${t}</a></div>${cup(l)}</div>`).join("");
+
+/* Rows with a picture */
+const row=([k,t,by,d,u,go,l])=>`<div class="it"><div class="pic"><div>${svg(PIC[k])}${l==null?"":cup(l)}</div></div><div><h3>${t}</h3><p class="by">${by}</p><p>${gloss(d)}</p><a class="go1" ${out(u)}>${go||"Ver el vídeo"}</a></div></div>`;
+$("#subs .pic").innerHTML=svg(PIC.subs);$("#vids").innerHTML=VIDS.map(row).join("");$("#mags").innerHTML=MAGS.map(row).join("");$("#books").innerHTML=BOOKS.map(row).join("");
+
+/* Shows */
+$(".shows").innerHTML=SHOWS.map(([a,b,d,s,u])=>`<div><em>${UI.like} ${a}</em><h3>${b}</h3><p>${gloss(d)}</p><a class="go1" ${out(u)}>${UI.watch} ${s}</a></div>`).join("");
+
+/* Quiz */
+let qi=0,score=[0,0,0,0,0];
+function quiz(){const el=$("#quiz"),n=QUIZ.qs.length;
+  if(qi===n){const w=score.indexOf(Math.max(...score));el.innerHTML=`<h3>${UI.quizResult} ${QUIZ.shows[w]}</h3><p class="q">${plain(QUIZ.res[w])}</p><a class="btn" ${out(SHOWS[[0,1,2,4,5][w]][4])}>${UI.quizWatch}</a> <button class="btn" style="background:var(--blue)">${UI.quizAgain}</button>`;$("button",el).onclick=()=>{qi=0;score=[0,0,0,0,0];quiz()};return}
+  const q=QUIZ.qs[qi];el.innerHTML=`<h3>${QUIZ.title}</h3><div class="dots">${QUIZ.qs.map((_,i)=>`<i class="${i<=qi?"y":""}"></i>`).join("")}</div><p class="q">${q.q}</p>${q.a.map(a=>`<button class="opt">${plain(a)}</button>`).join("")}`;
+  $$(".opt",el).forEach((b,i)=>b.onclick=()=>{score[i]+=1+i*.01*(qi+1);qi++;quiz()})}
+quiz();
+
+/* Songs */
+const disc=(a,b)=>svg(`<circle cx="60" cy="60" r="58" fill="#0E1B52"/><g fill="none" stroke="#3a4a8e" stroke-width="2.5"><circle cx="60" cy="60" r="49"/><circle cx="60" cy="60" r="41"/><circle cx="60" cy="60" r="33"/></g><circle cx="60" cy="60" r="25" fill="${a}"/><path d="M60 35A25 25 0 0 1 60 85Z" fill="${b}"/><circle cx="60" cy="60" r="5" fill="#fff"/>`);
+$(".songs").innerHTML=SONGS.map(([t,a,d,id],i)=>`<div>${disc(["#FFCF24","#FFA9C3","#9AD0FF","#fff"][i%4],["#1D3FBB","#F0452B","#FFCF24","#1D3FBB"][i%4])}<div><h3><a ${out("https://open.spotify.com/track/"+id)}>${t}</a></h3><p><b>${a}</b><br>${gloss(d)}</p></div></div>`).join("");
+
+/* Audio: one player for the whole page */
+const au=new Audio();let stop=()=>{};const blobs={};
+const src=id=>blobs[id]||`audio/${id}.mp3`;
+const fetchAll=async()=>{for(const id of Object.keys(TIMES).concat(Object.values(PHRASES).flat().map(p=>p[0]))){try{const r=await fetch(`audio/${id}.mp3`);if(r.ok)blobs[id]=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:"audio/mpeg"}))}catch(e){return}}};
+addEventListener("load",()=>setTimeout(fetchAll,1200));
+function play(id,rate,onStop){stop();au.src=src(id);au.playbackRate=au.defaultPlaybackRate=rate;stop=()=>{au.pause();stop=()=>{};onStop()};au.onended=()=>stop();au.play().catch(()=>stop())}
+const say=(box,list)=>{$(box).innerHTML=list.map(([id,t,m])=>`<div>${PIC[id]?svg(PIC[id]):""}<span><b>${t}</b><p>${gloss(m)}</p></span><button class="ic" aria-label="Escuchar: ${t}"></button></div>`).join("");$$(".ic",$(box)).forEach((b,i)=>b.onclick=()=>{const d=b.parentNode;if(d.classList.contains("on"))return stop();play(list[i][0],1,()=>d.classList.remove("on"));d.classList.add("on")})};
+say("#coffees",PHRASES.coffee);say("#rescues",PHRASES.rescue);say("#talk",PHRASES.talk);say("#topics",PHRASES.topics);
+
+/* Story */
+const S=STORY;let slow=false;
+$(".tabs").innerHTML=S.chapters.map(c=>`<button>${c.name}</button>`).join("");
+$$(".tabs button").forEach((b,i)=>b.onclick=()=>chapter(i));
+const text=c=>`<div class="txt" data-t="${c.id}">${c.lines.map(l=>`<p>${gloss(l)}</p>`).join("")}</div>`;
+const listen=id=>`<button class="btn listen" data-id="${id}"><i></i><span>${UI.story.listen}</span></button>`;
+const page=(c,art)=>`<div class="mural">${svg(MURAL[art],"0 0 400 240")}</div><div class="play">${listen(c.id)}<button class="btn alt slow" aria-pressed="${slow}">${UI.story.slow}</button></div>${text(c)}`;
+function wire(root){
+  $$(".listen",root).forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return stop();
+    const id=b.dataset.id,ps=$$(`[data-t="${id}"] p`,root),T=TIMES[id];
+    au.ontimeupdate=()=>{let k=-1;T.forEach((t,i)=>{if(au.currentTime>=t-.05)k=i});ps.forEach((p,i)=>p.classList.toggle("now",i===k))};
+    play(id,slow?.78:1,()=>{b.classList.remove("on");$("span",b).textContent=UI.story.listen;au.ontimeupdate=null;ps.forEach(p=>p.classList.remove("now"))});b.classList.add("on");$("span",b).textContent=UI.story.stop});
+  $$(".slow",root).forEach(b=>b.onclick=()=>{slow=!slow;$$(".slow").forEach(x=>x.setAttribute("aria-pressed",slow));if($(".listen.on"))au.playbackRate=slow?.78:1});
+}
+function goTop(){$(".tabs").scrollIntoView({behavior:calm?"auto":"smooth",block:"start"})}
+function chapter(i,move){stop();const c=S.chapters[i],el=$("#book");
+  $$(".tabs button").forEach((b,k)=>b.setAttribute("aria-current",k===i));
+  const q=i<3?c:S.choice;
+  el.innerHTML=page(c,c.id)+`<div class="ask"><p class="q">${q.q}</p>${q.a.map(a=>`<button class="opt">${a}</button>`).join("")}<p class="fb" role="status"></p></div>`;
+  wire(el);
+  $$(".ask .opt",el).forEach((b,k)=>b.onclick=()=>{
+    if(i===3)return ending(k);
+    if(k!==c.ok){b.classList.add("bad");$(".fb",el).textContent=UI.story.retry;return}
+    b.classList.add("good");$(".fb",el).innerHTML=plain(c.yes);
+    if(!$(".nx",el)){const n=document.createElement("button");n.className="btn nx";n.textContent=UI.story.next;n.onclick=()=>chapter(i+1,true);$(".ask",el).append(n)}});
+  if(move)goTop();
+}
+function ending(k){stop();const e=S.endings[k],el=$("#book");
+  el.innerHTML=page(e,e.id)+`<h3 style="margin:34px 0 14px;font-size:30px">${UI.story.after}</h3><div class="play">${listen("end")}</div>${text(S.coda)}<div class="ask"><p class="q">${UI.story.end}</p><p>${UI.story.more}</p><button class="btn">${UI.story.other}</button></div>`;
+  wire(el);$(".ask .btn",el).onclick=()=>ending(1-k);goTop();
+}
+chapter(0);
+
+/* Trips */
+$("#trips").innerHTML=TRIPS.map(([k,n,a,b,c,l])=>`<article><div class="mural">${svg(TRIP[k],"0 0 400 240")}</div><h3>${n}</h3><p>${gloss(a)}</p><p><b>${UI.order}</b> ${gloss(b)}</p><p>${gloss(c)}</p><div class="peek"><p>${gloss(UI.peek)}</p>${l.map(([t,s,u])=>`<a ${out(u)}><span>${t}</span><small>${s}</small></a>`).join("")}</div></article>`).join("");
+$(".tips").innerHTML=TIPS.map(([a,b])=>`<li><b>${a}</b>${gloss(b)}</li>`).join("");
+const tr=$("#trips"),step=d=>tr.scrollBy({left:d*($("article",tr).offsetWidth+16),behavior:calm?"auto":"smooth"});
+$("#prev").onclick=()=>step(-1);$("#next").onclick=()=>step(1);
+tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+
+/* Chats to copy */
+$(".chat").innerHTML=CHATS.map(([a,b])=>`<button><b>${a}</b>${b}<u>${UI.copy}</u></button>`).join("");
+$$(".chat button").forEach((b,i)=>b.onclick=async()=>{const t=CHATS[i][2]+CHAT_RULES,u=$("u",b);$$(".chat u").forEach(x=>x.textContent=UI.copy);
+  try{await navigator.clipboard.writeText(t);u.textContent=UI.copied}catch(e){const o=$("#out");o.hidden=false;o.value=t;o.focus();o.select();u.textContent=UI.copyBox}});
+
+/* Menu button appears once the menu has gone */
+const io=new IntersectionObserver(es=>es.forEach(e=>$("#up").classList.toggle("off",e.isIntersecting||e.boundingClientRect.top>0)));io.observe($("#menu"));
+}
+</script>
+</body>
+</html>
